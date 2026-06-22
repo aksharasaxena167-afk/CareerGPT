@@ -22,7 +22,7 @@ export default function Landing() {
             <p className="text-sm font-semibold uppercase tracking-[0.35em] text-primary">AI Career Assistant</p>
             <h1 className="mt-5 max-w-4xl text-5xl font-bold leading-tight md:text-7xl">Your Personal AI Career Mentor</h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-              Get career guidance, resume analysis, ATS scoring, interview preparation, personalized learning roadmaps, and project recommendations powered by AI.
+              Get career guidance, resume analysis, ATS scoring, interview preparation, personalized learning roadmaps, and project idea recommendations powered by AI.
             </p>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link to="/register" className="rounded-lg bg-primary px-6 py-3 font-semibold text-slate-950 transition hover:scale-[1.02]">Start Free</Link>
@@ -34,7 +34,7 @@ export default function Landing() {
               <p className="text-sm text-slate-400">CareerGPT response</p>
               <h2 className="mt-3 text-2xl font-semibold">Full Stack Developer Plan</h2>
               <div className="mt-5 space-y-3 text-sm text-slate-300">
-                {["Master JavaScript, React, Node.js, Express, MongoDB", "Build 3 deployed portfolio projects", "Practice DSA and system design weekly", "Tailor resume for each job description"].map((item) => (
+                {["Master JavaScript, React, Node.js, Express, MongoDB", "Plan 3 portfolio-worthy project ideas", "Practice DSA and system design weekly", "Tailor resume for each job description"].map((item) => (
                   <div key={item} className="rounded-md border border-white/10 bg-white/5 p-3">{item}</div>
                 ))}
               </div>

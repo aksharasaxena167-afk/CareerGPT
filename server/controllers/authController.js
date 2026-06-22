@@ -66,7 +66,7 @@ export async function me(req, res, next) {
         ats && `ATS report generated with score ${ats.atsScore}/100`,
         roadmaps ? `${roadmaps} roadmap generated` : null,
         interviews ? `${interviews} interview session practiced` : null,
-        projects ? `${projects} project recommendation set generated` : null
+        projects ? `${projects} project idea recommendation set generated` : null
       ].filter(Boolean)
     });
   } catch (error) {

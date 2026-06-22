@@ -1,6 +1,6 @@
 # CareerGPT
 
-CareerGPT is a production-ready AI career assistant for students and job seekers. It combines a ChatGPT-style assistant with focused career workflows for resumes, ATS checks, interview preparation, learning roadmaps, project recommendations, profile management, and a progress dashboard.
+CareerGPT is a production-ready AI career assistant for students and job seekers. It combines a ChatGPT-style assistant with focused career workflows for resumes, ATS checks, interview preparation, learning roadmaps, project idea recommendations, profile management, and a progress dashboard.
 
 ## Features
 
@@ -11,7 +11,7 @@ CareerGPT is a production-ready AI career assistant for students and job seekers
 - ATS checker using weighted scoring: keyword match 40%, skills match 25%, resume sections 15%, project relevance 10%, experience relevance 10%
 - Interview question generation by role with technical, HR, and behavioral answers
 - Learning roadmap generator with beginner, intermediate, and advanced timeline UI
-- Project generator for beginner, intermediate, and advanced portfolio projects
+- Project Ideas Generator for beginner, intermediate, and advanced portfolio-worthy project ideas
 - Dashboard metrics and recent activity
 - Profile update, password change, and account deletion
 
@@ -109,7 +109,7 @@ Add screenshots of:
 - Resume analyzer
 - ATS checker
 - Learning roadmap
-- Project generator
+- Project Ideas Generator
 
 ## Notes
 

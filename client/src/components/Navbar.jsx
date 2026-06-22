@@ -8,7 +8,7 @@ const titles = {
   "/ats": "ATS Checker",
   "/interview": "Interview Preparation",
   "/roadmap": "Learning Roadmap",
-  "/projects": "Project Generator",
+  "/projects": "Project Ideas Generator",
   "/profile": "Profile"
 };
 
@@ -19,7 +19,7 @@ const mobileLinks = [
   ["/ats", "ATS"],
   ["/interview", "Interview"],
   ["/roadmap", "Roadmap"],
-  ["/projects", "Projects"],
+  ["/projects", "Project Ideas"],
   ["/profile", "Profile"]
 ];
 

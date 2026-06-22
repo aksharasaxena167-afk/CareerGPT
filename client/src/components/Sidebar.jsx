@@ -7,7 +7,7 @@ const links = [
   ["ATS Checker", "/ats"],
   ["Interview Prep", "/interview"],
   ["Learning Roadmap", "/roadmap"],
-  ["Project Generator", "/projects"],
+  ["Project Ideas Generator", "/projects"],
   ["Dashboard", "/dashboard"],
   ["Profile", "/profile"]
 ];

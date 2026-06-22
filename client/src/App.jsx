@@ -12,7 +12,7 @@ import ResumeAnalyzer from "./pages/ResumeAnalyzer.jsx";
 import ATSChecker from "./pages/ATSChecker.jsx";
 import InterviewPrep from "./pages/InterviewPrep.jsx";
 import LearningRoadmap from "./pages/LearningRoadmap.jsx";
-import ProjectGenerator from "./pages/ProjectGenerator.jsx";
+import ProjectIdeasGenerator from "./pages/ProjectIdeasGenerator.jsx";
 import Profile from "./pages/Profile.jsx";
 
 function AppShell({ children }) {
@@ -47,7 +47,7 @@ export default function App() {
         <Route path="/ats" element={<ATSChecker />} />
         <Route path="/interview" element={<InterviewPrep />} />
         <Route path="/roadmap" element={<LearningRoadmap />} />
-        <Route path="/projects" element={<ProjectGenerator />} />
+        <Route path="/projects" element={<ProjectIdeasGenerator />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="*" element={<Navigate to="/dashboard" />} />
       </Routes>

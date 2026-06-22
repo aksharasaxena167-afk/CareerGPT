@@ -14,7 +14,7 @@ export default function Dashboard() {
     ["ATS Score", stats?.metrics?.atsScore ?? "--"],
     ["Roadmaps Generated", stats?.metrics?.roadmaps ?? 0],
     ["Interviews Practiced", stats?.metrics?.interviews ?? 0],
-    ["Projects Generated", stats?.metrics?.projects ?? 0],
+    ["Project Ideas Generated", stats?.metrics?.projects ?? 0],
     ["Total Chats", stats?.metrics?.chats ?? 0]
   ];
 
@@ -37,7 +37,7 @@ export default function Dashboard() {
           <div className="mt-5 h-3 rounded-full bg-white/10">
             <div className="h-3 w-2/3 rounded-full bg-primary" />
           </div>
-          <p className="mt-4 text-sm text-slate-400">Complete resume, ATS, interview, roadmap, and project workflows to build a stronger profile.</p>
+          <p className="mt-4 text-sm text-slate-400">Complete resume, ATS, interview, roadmap, and project ideas workflows to build a stronger profile.</p>
         </div>
       </section>
       <section className="glass rounded-lg p-5">
