@@ -99,18 +99,6 @@ server/
 4. Add `MONGODB_URI`, `JWT_SECRET`, `GEMINI_API_KEY`, `CLIENT_URL`, and `PORT` in the server host.
 5. Set `VITE_API_URL` to the deployed server URL before building the client.
 
-## Screenshots
-
-Add screenshots of:
-
-- Landing page
-- Dashboard
-- CareerGPT chat
-- Resume analyzer
-- ATS checker
-- Learning roadmap
-- Project Ideas Generator
-
 ## Notes
 
 - Only the requested technologies are used.
