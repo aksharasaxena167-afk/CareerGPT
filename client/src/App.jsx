@@ -14,10 +14,12 @@ import InterviewPrep from "./pages/InterviewPrep.jsx";
 import LearningRoadmap from "./pages/LearningRoadmap.jsx";
 import ProjectIdeasGenerator from "./pages/ProjectIdeasGenerator.jsx";
 import Profile from "./pages/Profile.jsx";
+import VerifyEmail from "./pages/VerifyEmail.jsx";
+import { ThemeProvider } from "./context/ThemeContext.jsx";
 
 function AppShell({ children }) {
   const location = useLocation();
-  const isPublic = ["/", "/login", "/register"].includes(location.pathname);
+  const isPublic = ["/", "/login", "/register", "/verify-email"].includes(location.pathname);
 
   if (isPublic) return children;
 
@@ -35,12 +37,13 @@ function AppShell({ children }) {
 }
 
 export default function App() {
-  return (
+  return <ThemeProvider>
     <AppShell>
       <Routes>
         <Route path="/" element={<Landing />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/verify-email" element={<VerifyEmail />} />
         <Route path="/dashboard" element={<Dashboard />} />
         <Route path="/chat" element={<Chat />} />
         <Route path="/resume" element={<ResumeAnalyzer />} />
@@ -52,5 +55,5 @@ export default function App() {
         <Route path="*" element={<Navigate to="/dashboard" />} />
       </Routes>
     </AppShell>
-  );
+  </ThemeProvider>;
 }

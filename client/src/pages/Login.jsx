@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api, setSession } from "../services/api.js";
+import { ThemeToggle, useTheme } from "../context/ThemeContext.jsx";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+  const { setTheme } = useTheme();
 
   async function submit(event) {
     event.preventDefault();
@@ -15,6 +17,7 @@ export default function Login() {
     try {
       const data = await api("/auth/login", { method: "POST", body: form });
       setSession(data.token, data.user);
+      await setTheme(data.user.theme || "light", false);
       navigate("/dashboard");
     } catch (err) {
       setError(err.message);
@@ -40,10 +43,11 @@ export default function Login() {
 
 export function AuthFrame({ title, subtitle, children }) {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-navy px-4 py-12 text-white">
+    <div className="auth-page flex min-h-screen items-center justify-center bg-navy px-4 py-12 text-white">
       <div className="w-full max-w-md">
+        <Link to="/" className="auth-back-link">← Back to Home</Link>
         <Link to="/" className="mb-8 block text-center text-3xl font-bold">Career<span className="text-primary">GPT</span></Link>
-        <div className="glass rounded-lg p-6">
+        <div className="mb-4 flex justify-end"><ThemeToggle compact /></div><div className="glass rounded-lg p-6">
           <h1 className="text-2xl font-semibold">{title}</h1>
           <p className="mt-2 text-sm text-slate-400">{subtitle}</p>
           <div className="mt-6">{children}</div>
@@ -53,7 +57,7 @@ export function AuthFrame({ title, subtitle, children }) {
   );
 }
 
-export function Field({ label, value, onChange, type = "text" }) {
+export function Field({ label, value, onChange, type = "text", error }) {
   return (
     <label className="block">
       <span className="text-sm text-slate-300">{label}</span>
@@ -61,9 +65,9 @@ export function Field({ label, value, onChange, type = "text" }) {
         type={type}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 outline-none transition focus:border-primary"
+        className="auth-input mt-2 w-full rounded-lg px-4 py-3 outline-none transition focus:border-primary"
         required
-      />
+      />{error && <span className="mt-1 block text-xs text-red-400">{error}</span>}
     </label>
   );
 }

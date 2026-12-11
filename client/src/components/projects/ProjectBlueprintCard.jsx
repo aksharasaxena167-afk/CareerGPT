@@ -1,0 +1,9 @@
+import { useState } from "react";
+import DashboardIcon from "../dashboard/DashboardIcon.jsx";
+
+export default function ProjectBlueprintCard({ project, category, saved, onSave }) {
+  const [expanded, setExpanded] = useState(false);
+  const stack = project.recommendedTechStack || project.techStack || [];
+  const difficulty = project.difficultyLevel || project.difficulty || "Project idea";
+  return <article className="project-blueprint-card"><div className="project-card-top"><div className="project-card-icon"><DashboardIcon name="project" size={18} /></div><span className={`project-difficulty ${String(difficulty).toLowerCase()}`}>{difficulty}</span></div><p className="project-category">{project.category || category || "Career project"}</p><h3>{project.title}</h3><p className="project-description">{project.problemStatement || project.description || "A practical project concept tailored to your selected career direction."}</p><div className="project-tags">{stack.slice(0, 6).map((tech) => <span key={tech}>{tech}</span>)}</div>{expanded && <div className="project-expanded"><div><strong>Resume impact</strong><p>{project.resumeImpact || project.whyItStandsOutOnAResume || "Demonstrates practical engineering, problem-solving, and delivery skills."}</p></div>{(project.keyFeatures || project.features || []).length > 0 && <div><strong>Key features</strong><ul>{(project.keyFeatures || project.features).slice(0, 4).map((item) => <li key={item}>{item}</li>)}</ul></div>}</div>}<div className="project-card-actions"><button type="button" onClick={() => setExpanded(!expanded)}><span>{expanded ? "Hide Blueprint" : "View Blueprint"}</span><DashboardIcon name="arrow" size={15} /></button><button type="button" className={saved ? "saved" : ""} onClick={() => onSave(project)}><DashboardIcon name="bookmark" size={15} /> {saved ? "Saved" : "Save Idea"}</button></div></article>;
+}

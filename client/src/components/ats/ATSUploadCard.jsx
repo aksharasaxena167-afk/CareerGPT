@@ -1,0 +1,6 @@
+import DashboardIcon from "../dashboard/DashboardIcon.jsx";
+
+export default function ATSUploadCard({ file, onFile, onRemove, error }) {
+  function drop(event) { event.preventDefault(); onFile(event.dataTransfer.files?.[0]); }
+  return <div className="ats-upload-column"><p className="ats-step-title">1. Upload Resume</p><label className={`ats-dropzone ${file ? "has-file" : ""}`} onDragOver={(event) => event.preventDefault()} onDrop={drop}><input type="file" accept="application/pdf,.pdf" onChange={(event) => onFile(event.target.files?.[0])} /><span className="ats-drop-icon"><DashboardIcon name="resume" size={28} /></span>{file ? <><strong>{file.name}</strong><small>{(file.size / (1024 * 1024)).toFixed(2)} MB • PDF selected</small><button type="button" className="ats-change-button" onClick={(event) => { event.preventDefault(); onRemove(); }}>Remove / change file</button></> : <><strong>Drag &amp; drop your resume here, or <em>browse files</em></strong><small>Supported format: PDF • Max size: 12 MB</small><small className="ats-private"><DashboardIcon name="settings" size={13} /> Private &amp; Secure • Your resume is processed securely.</small></>}</label>{error && <p className="ats-error">{error}</p>}</div>;
+}

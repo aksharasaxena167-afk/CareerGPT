@@ -1,58 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import MessageBubble from "./MessageBubble.jsx";
+import DashboardIcon from "./dashboard/DashboardIcon.jsx";
+
+const suggestions = [["resume", "Review my resume", "Optimize for Software Engineer and Full Stack roles.", "Review my resume for Software Engineer and Full Stack roles."], ["project", "Project Ideas", "Generate portfolio-worthy projects based on your skills.", "Generate portfolio-worthy project ideas based on my skills."], ["interview", "Mock Interview", "Practice behavioral and technical interview questions.", "Start a mock interview with behavioral and technical questions."], ["roadmap", "Learning Roadmap", "Design a step-by-step learning plan.", "Design a step-by-step learning roadmap for my career goals."]];
 
 export default function ChatWindow({ messages, onSend, loading }) {
   const [value, setValue] = useState("");
   const endRef = useRef(null);
-
-  useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, loading]);
-
-  function submit(event) {
-    event.preventDefault();
-    if (!value.trim() || loading) return;
-    onSend(value.trim());
-    setValue("");
-  }
-
-  return (
-    <section className="flex h-[calc(100vh-8.5rem)] flex-col rounded-lg border border-white/10 bg-slate-950/40">
-      <div className="flex-1 space-y-4 overflow-y-auto p-4">
-        {messages.length === 0 && (
-          <div className="mx-auto mt-20 max-w-xl text-center">
-            <p className="text-3xl font-semibold">What career move are we making today?</p>
-            <p className="mt-3 text-slate-400">
-              Ask about resumes, interviews, coding, internships, projects, roadmaps, or general topics.
-            </p>
-          </div>
-        )}
-        {messages.map((message, index) => (
-          <MessageBubble key={index} message={message} />
-        ))}
-        {loading && (
-          <div className="glass inline-flex gap-2 rounded-lg px-4 py-3 text-sm text-slate-300">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-            <span className="h-2 w-2 animate-pulse rounded-full bg-primary delay-100" />
-            <span className="h-2 w-2 animate-pulse rounded-full bg-primary delay-200" />
-          </div>
-        )}
-        <div ref={endRef} />
-      </div>
-      <form onSubmit={submit} className="border-t border-white/10 p-4">
-        <div className="flex gap-3">
-          <textarea
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
-            rows="2"
-            placeholder="Ask anything about careers, coding, internships, resumes, interviews, learning, or general topics..."
-            className="min-h-12 flex-1 resize-none rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm outline-none transition focus:border-primary"
-          />
-          <button className="rounded-lg bg-primary px-5 font-semibold text-slate-950 transition hover:scale-[1.02] disabled:opacity-60" disabled={loading}>
-            Send
-          </button>
-        </div>
-      </form>
-    </section>
-  );
+  useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading]);
+  function submit(event) { event?.preventDefault(); if (!value.trim() || loading) return; onSend(value.trim()); setValue(""); }
+  function prompt(text) { if (!loading) onSend(text); }
+  return <section className="chat-workspace"><div className="chat-message-area">{messages.length === 0 ? <div className="chat-empty-state"><div className="chat-brand-mark">✦</div><h1>What career move are we making today?</h1><p>Ask about resumes, interviews, coding, internships, projects, roadmaps, or general topics.</p><div className="chat-suggestion-grid">{suggestions.map(([icon, title, description, promptText]) => <button type="button" key={title} className="chat-suggestion-card" onClick={() => prompt(promptText)}><span className={`chat-suggestion-icon ${icon}`}><DashboardIcon name={icon} size={19} /></span><span><strong>{title}</strong><small>{description}</small></span></button>)}</div><button type="button" className="chat-recommendation" onClick={() => setValue("Compare my resume against a Software Engineer job description.")}><span>♧</span> Recommendation: “Compare my resume against a Software Engineer job description.”</button></div> : <div className="chat-messages">{messages.map((message, index) => <MessageBubble key={`${index}-${message.role}`} message={message} />)}{loading && <div className="chat-typing"><span /><span /><span /></div>}<div ref={endRef} /></div>}</div><form className="chat-composer-wrap" onSubmit={submit}><div className="chat-composer"><textarea value={value} onChange={(event) => setValue(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); submit(event); } }} rows="1" placeholder="Ask anything about careers, coding, internships, resumes, interviews, learning..." aria-label="Message CareerGPT" /><button type="submit" className="chat-send-button" disabled={loading || !value.trim()} aria-label="Send message"><DashboardIcon name="sparkle" size={18} /></button></div><p className="chat-disclaimer">AI can make mistakes. Verify important career and technical information.</p></form></section>;
 }

@@ -17,15 +17,25 @@ export async function api(path, options = {}) {
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
-
-  const res = await fetch(`${API_URL}${path}`, {
-    ...options,
-    headers,
-    body: options.body ? JSON.stringify(options.body) : undefined
-  });
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), options.timeoutMs || 30000);
+  let res;
+  try {
+    res = await fetch(`${API_URL}${path}`, {
+      ...options,
+      headers,
+      signal: options.signal || controller.signal,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+  } catch (error) {
+    if (error.name === "AbortError") throw new Error("The request timed out. Please make sure the CareerGPT server and database are running.");
+    throw new Error("Unable to reach the CareerGPT server. Please make sure the backend is running.");
+  } finally {
+    clearTimeout(timeout);
+  }
 
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || "Something went wrong");
+  if (!res.ok) throw new Error(data.message || "We couldn't complete that request. Please try again.");
   return data;
 }
 

@@ -1,77 +1,44 @@
-import React from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useTheme } from "../context/ThemeContext.jsx";
+import LandingIcon from "../components/landing/LandingIcon.jsx";
+import CareerPreview from "../components/landing/CareerPreview.jsx";
+import FeatureCard from "../components/landing/FeatureCard.jsx";
 
-const features = ["AI Chat", "Resume Analysis", "ATS Checking", "Interview Prep", "Learning Roadmaps", "Project Ideas"];
+const features = [
+  ["chat", "AI Career Chat", "Personalized career guidance and career-related conversations."],
+  ["resume", "Resume Analyzer", "Analyze your resume and identify improvement opportunities."],
+  ["target", "ATS Checker", "Evaluate your resume against real job requirements."],
+  ["spark", "Interview Preparation", "Generate role-specific questions and practice preparation."],
+  ["roadmap", "Learning Roadmaps", "Create personalized learning plans for your career path."],
+  ["project", "Project Ideas Generator", "Discover practical projects based on your skills and technologies."]
+];
+
+const showcase = [["resume", "Resume Analyzer", "Spot the gaps and make every section work harder."], ["target", "ATS Checker", "Understand how your resume fits the role you want."], ["spark", "Interview Preparation", "Turn preparation into confident, role-specific practice."], ["roadmap", "Learning Roadmaps", "See the skills and steps that move you forward."], ["chat", "AI Career Chat", "Get thoughtful guidance whenever you need a second perspective."]];
+
+function ThemeButton() {
+  const { theme, setTheme } = useTheme();
+  const next = theme === "light" ? "dark" : "light";
+  return <button type="button" className="landing-theme-button" aria-label={`Switch to ${next} mode`} onClick={() => setTheme(next)}><LandingIcon name={theme === "light" ? "moon" : "sun"} size={17} /><span>{theme === "light" ? "Dark" : "Light"}</span></button>;
+}
+
+function LandingNav({ open, setOpen }) {
+  const close = () => setOpen(false);
+  return <nav className="landing-nav"><div className="landing-nav-inner"><Link to="/" className="landing-logo" onClick={close}>Career<span>GPT</span></Link><button className="landing-menu-button" aria-label="Toggle navigation" aria-expanded={open} onClick={() => setOpen(!open)}><span /><span /><span /></button><div className={`landing-nav-links ${open ? "is-open" : ""}`}><div className="landing-nav-center"><a href="#features" onClick={close}>Features</a><a href="#how-it-works" onClick={close}>How It Works</a><a href="#about" onClick={close}>About</a></div><div className="landing-nav-actions"><ThemeButton /><Link to="/login" onClick={close}>Login</Link><Link to="/register" className="landing-nav-cta" onClick={close}>Get Started <LandingIcon name="arrow" size={15} /></Link></div></div></div></nav>;
+}
 
 export default function Landing() {
-  return (
-    <div className="min-h-screen bg-navy text-white">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-5 sm:px-6 lg:px-8">
-        <Link to="/" className="text-2xl font-bold">Career<span className="text-primary">GPT</span></Link>
-        <div className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-          <a href="#features" className="hover:text-white">Features</a>
-          <a href="#about" className="hover:text-white">About</a>
-          <Link to="/login" className="hover:text-white">Login</Link>
-          <Link to="/register" className="rounded-lg bg-primary px-4 py-2 font-semibold text-slate-950 transition hover:scale-[1.02]">Get Started</Link>
-        </div>
-      </nav>
-      <section className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(139,92,246,0.22),transparent_28%),radial-gradient(circle_at_85%_10%,rgba(34,197,94,0.18),transparent_30%)]" />
-        <div className="relative mx-auto grid min-h-[78vh] max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_0.8fr] lg:px-8">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.35em] text-primary">AI Career Assistant</p>
-            <h1 className="mt-5 max-w-4xl text-5xl font-bold leading-tight md:text-7xl">Your Personal AI Career Mentor</h1>
-            <p className="mt-6 max-w-2xl text-lg leading-8 text-slate-300">
-              Get career guidance, resume analysis, ATS scoring, interview preparation, personalized learning roadmaps, and project idea recommendations powered by AI.
-            </p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link to="/register" className="rounded-lg bg-primary px-6 py-3 font-semibold text-slate-950 transition hover:scale-[1.02]">Start Free</Link>
-              <a href="#features" className="rounded-lg border border-white/15 px-6 py-3 font-semibold text-white transition hover:border-primary">Explore Features</a>
-            </div>
-          </div>
-          <div className="glass rounded-lg p-5 shadow-glow">
-            <div className="rounded-lg bg-slate-950/70 p-4">
-              <p className="text-sm text-slate-400">CareerGPT response</p>
-              <h2 className="mt-3 text-2xl font-semibold">Full Stack Developer Plan</h2>
-              <div className="mt-5 space-y-3 text-sm text-slate-300">
-                {["Master JavaScript, React, Node.js, Express, MongoDB", "Plan 3 portfolio-worthy project ideas", "Practice DSA and system design weekly", "Tailor resume for each job description"].map((item) => (
-                  <div key={item} className="rounded-md border border-white/10 bg-white/5 p-3">{item}</div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section id="features" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <h2 className="text-3xl font-bold">Features</h2>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((feature) => (
-            <div key={feature} className="glass rounded-lg p-6 transition hover:-translate-y-1 hover:border-primary/40">
-              <h3 className="text-xl font-semibold">{feature}</h3>
-              <p className="mt-3 text-sm leading-6 text-slate-400">Focused AI workflows that turn career uncertainty into clear, practical next steps.</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section id="about" className="border-y border-white/10 bg-sidebar/60 py-20">
-        <div className="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:grid-cols-3 lg:px-8">
-          {["Ask", "Analyze", "Improve"].map((step, index) => (
-            <div key={step}>
-              <p className="text-primary">0{index + 1}</p>
-              <h3 className="mt-2 text-2xl font-semibold">{step}</h3>
-              <p className="mt-3 text-slate-400">Use guided AI modules to understand your current position, fix gaps, and build momentum.</p>
-            </div>
-          ))}
-        </div>
-      </section>
-      <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
-        <div className="grid gap-4 md:grid-cols-3">
-          {["The resume feedback was sharper than anything I got from generic tools.", "Roadmaps helped me stop jumping between random tutorials.", "Interview prep finally gave me answers I could say out loud."].map((quote) => (
-            <blockquote key={quote} className="glass rounded-lg p-6 text-slate-300">{quote}</blockquote>
-          ))}
-        </div>
-      </section>
-      <footer className="border-t border-white/10 px-4 py-8 text-center text-sm text-slate-400">CareerGPT. Built for employability, clarity, and better decisions.</footer>
-    </div>
-  );
+  const [menuOpen, setMenuOpen] = useState(false);
+  return <div className="landing-page">
+    <LandingNav open={menuOpen} setOpen={setMenuOpen} />
+    <main>
+      <section className="landing-hero"><div className="landing-container landing-hero-grid"><div className="landing-hero-copy"><p className="landing-eyebrow">✦ AI CAREER ASSISTANT</p><h1>Your Personal <span>AI Career Mentor.</span></h1><p className="landing-hero-description">Get career guidance, resume analysis, ATS scoring, interview preparation, personalized learning roadmaps, and project ideas — all in one place.</p><div className="landing-hero-actions"><Link to="/register" className="landing-primary-button">Start Free <span>✦</span></Link><a href="#features" className="landing-secondary-button">Explore Features <LandingIcon name="arrow" size={16} /></a></div><div className="landing-trust-line"><span className="trust-check">✓</span> One focused workspace for your next career move</div></div><CareerPreview /></div></section>
+      <section id="features" className="landing-section"><div className="landing-container"><div className="landing-section-heading"><p className="landing-eyebrow">BUILT FOR MOMENTUM</p><h2>Everything You Need to <span>Move Forward</span></h2><p>Your complete career toolkit, designed to help you prepare, improve, and grow.</p></div><div className="landing-feature-grid">{features.map(([icon, title, description]) => <FeatureCard key={title} icon={icon} title={title} description={description} />)}</div></div></section>
+      <section id="how-it-works" className="landing-section landing-section-muted"><div className="landing-container"><div className="landing-section-heading"><p className="landing-eyebrow">A CLEARER PATH</p><h2>Your Career Journey, <span>Simplified</span></h2></div><div className="landing-steps">{[["01", "Understand Your Goals", "Explore your career interests and identify areas for improvement."], ["02", "Get Personalized Guidance", "Use CareerGPT's tools for resume analysis, interview preparation, and learning plans."], ["03", "Take Action", "Follow your roadmap, practice your skills, and build meaningful projects."]].map(([number, title, copy]) => <article className="landing-step" key={number}><span className="landing-step-number">{number}</span><div><h3>{title}</h3><p>{copy}</p></div></article>)}</div></div></section>
+      <section id="showcase" className="landing-section"><div className="landing-container"><div className="landing-section-heading"><p className="landing-eyebrow">THE CAREERGPT WORKSPACE</p><h2>One Platform. <span>Multiple Ways to Grow.</span></h2></div><div className="landing-showcase-grid">{showcase.map(([icon, title, copy], index) => <article className={`landing-showcase-card showcase-${index}`} key={title}><div className="landing-showcase-icon"><LandingIcon name={icon} size={20} /></div><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
+      <section id="about" className="landing-section landing-about"><div className="landing-container landing-about-grid"><div className="landing-section-heading left"><p className="landing-eyebrow">WHY CAREERGPT</p><h2>Your Career Tools, <span>All in One Place.</span></h2><p>Career decisions feel clearer when your tools, context, and next steps live together.</p></div><div className="landing-value-list">{[["01", "Connected Career Workflows", "Access multiple career preparation tools in one platform."], ["02", "Personalized AI Guidance", "Get career-related responses and recommendations using the existing Gemini integration."], ["03", "Organized Career Preparation", "Keep career conversations and relevant information organized through the existing application."]].map(([number, title, copy]) => <div className="landing-value" key={number}><span>{number}</span><div><h3>{title}</h3><p>{copy}</p></div></div>)}</div></div></section>
+      <section className="landing-cta"><div className="landing-container"><div className="landing-cta-inner"><div><p className="landing-eyebrow">YOUR NEXT MOVE STARTS HERE</p><h2>Ready to Take the Next Step in Your Career?</h2><p>Start building a clearer path toward your career goals with CareerGPT.</p></div><Link to="/register" className="landing-primary-button">Get Started for Free <LandingIcon name="arrow" size={17} /></Link></div></div></section>
+    </main>
+    <footer className="landing-footer"><div className="landing-container landing-footer-grid"><div><Link to="/" className="landing-logo">Career<span>GPT</span></Link><p>AI-powered tools for clearer career decisions.</p></div><div><h3>Explore</h3><a href="#features">Features</a><a href="#how-it-works">How It Works</a><a href="#about">About</a></div><div><h3>Account</h3><Link to="/login">Login</Link><Link to="/register">Get Started</Link></div></div><div className="landing-container landing-footer-bottom"><span>© {new Date().getFullYear()} CareerGPT</span><span>Built for employability, clarity, and better decisions.</span></div></footer>
+  </div>;
 }

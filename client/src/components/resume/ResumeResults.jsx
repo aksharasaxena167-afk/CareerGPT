@@ -1,0 +1,7 @@
+import DashboardIcon from "../dashboard/DashboardIcon.jsx";
+
+const resultCards = [["strengths", "Strengths", "resume"], ["weaknesses", "Weaknesses", "target"], ["suggestions", "Suggestions for Improvement", "sparkle"]];
+
+export default function ResumeResults({ report, file, onChangeFile }) {
+  return <section className="resume-results"><div className="resume-result-top"><div className="resume-file-summary"><span className="resume-file-icon"><DashboardIcon name="resume" size={20} /></span><div><p className="resume-overline">ANALYSIS COMPLETE</p><strong>{file?.name || "Resume analysis"}</strong><small>CareerGPT insights are ready to review.</small></div></div><button type="button" className="resume-secondary-button" onClick={onChangeFile}>Re-upload File</button></div><div className="resume-score-card"><div><p className="resume-overline">RESUME SCORE</p><strong>{report.score}<span>/100</span></strong><p>Based on the latest saved analysis.</p></div><div className="resume-score-ring" style={{ "--score": `${Math.max(0, Math.min(100, report.score || 0))}%` }}><span>{report.score}</span></div></div><div className="resume-result-grid">{resultCards.map(([key, title, icon]) => <article className={`resume-result-card ${key}`} key={key}><div className="resume-result-heading"><span><DashboardIcon name={icon} size={18} /></span><h3>{title}</h3></div><ul>{(report[key] || []).map((item, index) => <li key={`${item}-${index}`}>{item}</li>)}</ul></article>)}</div></section>;
+}

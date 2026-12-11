@@ -3,9 +3,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        navy: "#0F172A",
-        sidebar: "#111827",
-        panel: "#1E293B",
+        navy: "var(--color-navy)",
+        sidebar: "var(--color-sidebar)",
+        panel: "var(--color-panel)",
         primary: "#22C55E",
         accent: "#8B5CF6"
       },
