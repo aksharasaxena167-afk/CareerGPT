@@ -9,6 +9,14 @@ export async function listChats(req, res, next) {
   }
 }
 
+export async function createChat(req, res, next) {
+  try {
+    res.status(201).json(await Chat.create({ userId: req.user._id, title: "New career chat", messages: [] }));
+  } catch (error) {
+    next(error);
+  }
+}
+
 export async function sendMessage(req, res, next) {
   try {
     const { chatId, content } = req.body;

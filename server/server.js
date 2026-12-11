@@ -12,6 +12,7 @@ import { getGeminiStatus } from "./services/geminiService.js";
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+let mongoStatus = "not configured";
 const allowedOrigins = new Set([
   process.env.CLIENT_URL || "http://localhost:5173",
   "http://127.0.0.1:5173",
@@ -28,7 +29,7 @@ app.use((req, res, next) => {
   next();
 });
 
-app.get("/api/health", (req, res) => res.json({ status: "ok", name: "CareerGPT API", gemini: getGeminiStatus() }));
+app.get("/api/health", (req, res) => res.json({ status: "ok", name: "CareerGPT API", database: mongoStatus, gemini: getGeminiStatus() }));
 app.use("/api/auth", authRoutes);
 app.use("/api/chats", chatRoutes);
 app.use("/api/resume", resumeRoutes);
@@ -45,9 +46,16 @@ app.use((err, req, res, next) => {
 async function start() {
   if (!process.env.MONGODB_URI) {
     console.warn("MONGODB_URI is not set. Set it before using persistence.");
+    mongoStatus = "not configured";
   } else {
-    await mongoose.connect(process.env.MONGODB_URI);
-    console.log("MongoDB connected");
+    try {
+      await mongoose.connect(process.env.MONGODB_URI, { serverSelectionTimeoutMS: 8000 });
+      mongoStatus = "connected";
+      console.log("MongoDB connected");
+    } catch (error) {
+      mongoStatus = "unavailable";
+      console.error("MongoDB connection failed; API is running but persistence routes will be unavailable:", error.message);
+    }
   }
   app.listen(PORT, () => console.log(`CareerGPT API running on port ${PORT}`));
 }
